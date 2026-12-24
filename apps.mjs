@@ -16,7 +16,7 @@ export const groups = [
     // noVersion: ReData's one release is older than the version its page offers.
     { repo: 'redata', name: 'ReData', line: 'Copies tables, files and API data into DuckDB, reading only what changed.', site: P + 'redata/about/', open: P + 'redata/', noVersion: true,
       icon: 'icon-redata.svg', shot: ['redata-connections.webp', 'The connections page in ReData'], ground: '#ed7b39', ink: '#24170b', accent: '#24170b', on: '#fff3ea' },
-    { repo: 'coggg', name: 'CoGgg', line: 'A small browser with its own engine. Click anything and it explains why it looks that way.', site: 'https://github.com/theraghavraman/coggg',
+    { repo: 'coggg', name: 'CoGgg', line: 'A small browser with its own engine. Click anything and it explains why it looks that way.', site: P + 'coggg/',
       icon: 'icon-coggg.svg', shot: ['coggg-inspect.webp', 'CoGgg showing which CSS rule won and how a box got its size'], ground: '#c9dcfb', ink: '#14223c', accent: '#1d4ed8', on: '#fff' },
     { repo: 'IDRA', name: 'IDRA', line: 'Records a desktop session on your computer and turns it into a clean dataset.', site: P + 'IDRA/', button: 'See how to run it',
       icon: 'icon-IDRA.webp', shot: ['IDRA-dashboard.webp', 'The recording overview in IDRA'], ground: '#0b0f17', ink: '#f1f5f9', accent: '#34d399', on: '#03150e' },
@@ -34,12 +34,12 @@ export const groups = [
       icon: 'icon-wayword.svg', phones: [['wayword-line.webp', 'A Wayword lesson map drawn as a train line'], ['wayword-welcome.webp', 'The Wayword welcome screen']], ground: '#d4145a', ink: '#fff', accent: '#ffc23c', on: '#3a0a1c' },
     { repo: 'sixfold', name: 'Sixfold', line: '61 short games across seven skills, for a few minutes a day.', site: P + 'sixfold/',
       icon: 'icon-sixfold.svg', phones: [['sixfold-today.webp', "Today's workout in Sixfold"], ['sixfold-thin-ice.webp', 'The Thin Ice memory game in Sixfold']], ground: '#123a42', ink: '#fff', accent: '#ffc940', on: '#17292d' },
-    { repo: 'riya', name: 'Riya', line: 'Chess with ten bots, 100,000 puzzles, twelve variants and lessons.', site: P + 'riya/download/', open: P + 'riya/', snap: 'riya',
-      icon: 'icon-riya.svg', shot: ['riya-board.webp', 'A game of chess on the Riya board'], ground: '#e0d1ea', ink: '#292338', accent: '#6b469c', on: '#fff' },
-    { repo: 'mindgames', name: 'Mind Games', line: '54 puzzles, with sixteen kinds of Sudoku, logic grids and duels.', site: P + 'mindgames/about/', open: P + 'mindgames/', snap: 'mind-games',
-      icon: 'icon-mindgames.svg', shot: ['mindgames-killer-sudoku.webp', 'A Killer Sudoku in Mind Games'], ground: '#ffe15a', ink: '#23262e', accent: '#23262e', on: '#fff' },
     { repo: 'stillspace', name: 'Stillspace', line: 'Guided meditation, breathing, sleep sounds and a private journal.', site: P + 'stillspace/',
       icon: 'icon-stillspace.svg', phones: [['stillspace-today.webp', 'The Today screen in Stillspace'], ['stillspace-breathe.webp', 'A breathing exercise in Stillspace']], ground: '#2b6352', ink: '#fffefa', accent: '#ffe4a6', on: '#203c35' },
+    { repo: 'riya', name: 'Riya', line: 'Chess with ten bots, 100,000 puzzles, twelve variants and lessons.', site: P + 'riya/download/', open: P + 'riya/', snap: 'riya',
+      icon: 'icon-riya.svg', shot: ['riya-game.webp', 'A game against a bot in Riya'], ground: '#e0d1ea', ink: '#292338', accent: '#6b469c', on: '#fff' },
+    { repo: 'mindgames', name: 'Mind Games', line: '54 puzzles, with sixteen kinds of Sudoku, logic grids and duels.', site: P + 'mindgames/about/', open: P + 'mindgames/', snap: 'mind-games',
+      icon: 'icon-mindgames.svg', shot: ['mindgames-killer-sudoku.webp', 'A Killer Sudoku in Mind Games'], ground: '#ffe15a', ink: '#23262e', accent: '#23262e', on: '#fff' },
   ] },
 ];
 

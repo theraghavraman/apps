@@ -22,7 +22,7 @@ const [states, webDates] = await Promise.all([
   Promise.all(web.map((w) => changed(w.repo))),
 ]);
 
-const picture = (a) => a.shot ? `<div class="art shot"><img src="img/${a.shot[0]}" alt="${esc(a.shot[1])}" loading="lazy" decoding="async"></div>`
+const picture = (a) => a.shot ? `<div class="art shot"><img src="img/${a.shot[0]}" alt="${esc(a.shot[1])}" width="1200" height="750" loading="lazy" decoding="async"></div>`
   : a.phones ? `<div class="art phones">${a.phones.map(([f, alt]) => `<img src="img/${f}" alt="${esc(alt)}" width="420" height="877" loading="lazy" decoding="async">`).join('')}</div>`
   : `<div class="art tiles" aria-hidden="true">${a.tiles.map(([n, x, y]) => `<b style="background:linear-gradient(135deg,${x},${y})">${n}</b>`).join('')}</div>`;
 const card = (a) => `<article class="app" id="${a.repo}" data-on="${runsOn(a, states[a.repo])}" style="--g:${a.ground};--k:${a.ink};--a:${a.accent};--o:${a.on}">
