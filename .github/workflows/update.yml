@@ -1,0 +1,59 @@
+# Rebuilds the page from the newest releases every hour, and publishes it when something changed.
+name: Update the page
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: page
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: write
+    outputs:
+      publish: ${{ steps.compare.outputs.publish }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: node --test
+      - run: node build.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - id: compare
+        name: Is anything different from the page that is online?
+        run: |
+          live=$(curl -sfL --max-time 30 "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/releases.json?$RANDOM" || echo '{}')
+          same=$(jq -n --argjson live "$live" --slurpfile new dist/releases.json '($live | del(.checked)) == ($new[0] | del(.checked))')
+          age=$(jq -n --argjson live "$live" 'now - (($live.checked // "2000-01-01T00:00:00.000Z") | sub("\\.\\d+Z$"; "Z") | fromdate) | floor')
+          # Once a day it goes out anyway, so the page's "checked" date stays recent.
+          if [ "$same" = true ] && [ "$age" -lt 72000 ]; then echo "publish=false"; else echo "publish=true"; fi | tee -a "$GITHUB_OUTPUT"
+      - if: steps.compare.outputs.publish == 'true'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+      - name: Stay switched on
+        # GitHub stops hourly jobs after 60 days without a commit. This resets that clock.
+        if: github.event_name == 'schedule'
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/update.yml/enable"
+        env:
+          GH_TOKEN: ${{ github.token }}
+  publish:
+    needs: build
+    if: needs.build.outputs.publish == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5
