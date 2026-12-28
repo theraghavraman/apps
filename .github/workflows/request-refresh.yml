@@ -1,0 +1,24 @@
+name: Request apps catalog refresh
+
+on:
+  workflow_call:
+    secrets:
+      APPS_REFRESH_TOKEN:
+        required: true
+
+permissions: {}
+
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Trigger the catalog update
+        env:
+          GH_TOKEN: ${{ secrets.APPS_REFRESH_TOKEN }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::warning::Configure APPS_REFRESH_TOKEN to enable the apps catalog refresh."
+            exit 0
+          fi
+          gh workflow run update.yml --repo theraghavraman/apps --ref main
