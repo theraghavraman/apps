@@ -5,9 +5,20 @@
 //   open    address, if it runs in the browser     snap    name in the Snap Store, if it is there
 //   button  text of the button while there is nothing to download yet; runs lists its systems for the filter
 //   ground, ink, accent, on    card colour, text, button, text on the button
+//   wide    true for a card as wide as the page; facts fills it with details, links adds links under them
 const P = 'https://theraghavraman.github.io/';
 
 export const groups = [
+  { title: 'An operating system and a browser', apps: [
+    { repo: 'ajar-os', name: 'Ajar', line: 'A whole operating system for the PC you already have. It opens Windows programs, apps from other Linux systems and almost any file.', site: P + 'ajar-os/', button: 'Get Ajar', wide: true,
+      facts: [['Try it first', 'It starts from a USB stick. Nothing is installed until you say so.'], ['Your apps', 'Windows .exe and .msi, .deb, .rpm, AppImage, Flatpak, Android, and some Mac apps as an experiment.'], ['Your look', '14 desktops and 8 themes, each change easy to undo.'], ['Safe updates', 'If one goes wrong, restart and choose the version before.'], ['Needs', 'A 64-bit Intel or AMD PC, 40 GB of space and an 8 GB USB stick.'], ['Good to know', 'Tested in virtual machines only so far, so try a spare PC first.']],
+      links: [['Install guide', 'https://github.com/theraghavraman/ajar-os/blob/main/INSTALL.md'], ['Known problems', 'https://github.com/theraghavraman/ajar-os/blob/main/KNOWN-PROBLEMS.md']],
+      icon: 'icon-ajar.svg', shot: ['ajar-desktop.webp', 'The Ajar desktop, started from a USB stick, with its welcome window'], ground: '#14263a', ink: '#e8eef5', accent: '#ffd27a', on: '#14263a' },
+    { repo: 'coggg', name: 'CoGgg', line: 'A small browser with its own engine. Click anything and it explains why it looks that way.', site: P + 'coggg/', wide: true,
+      facts: [['Its own engines', 'One draws pages, one runs scripts. Both are written from scratch in Rust, without Chromium, WebKit or Gecko.'], ['Every day', 'Tabs, bookmarks, films, voice calls, passkeys, Chrome extensions and saving as PDF.'], ['Private', 'No account, no tracking, and cookies from third parties are always blocked.'], ['Good to know', 'No camera or sync yet. Keep your usual browser for banking.']],
+      links: [['CoGgg JS, its JavaScript engine', P + 'coggg-js/']],
+      icon: 'icon-coggg.svg', shot: ['coggg-inspect.webp', 'CoGgg showing which CSS rule won and how a box got its size'], ground: '#c9dcfb', ink: '#14223c', accent: '#1d4ed8', on: '#fff' },
+  ] },
   { title: 'Data and developer tools', apps: [
     { repo: 'dataforge', name: 'DataForge', line: 'Draw a data pipeline, run it, and export it as SQL, PySpark or dbt.', site: P + 'dataforge/about/', open: P + 'dataforge/',
       icon: 'icon-dataforge.svg', shot: ['dataforge-preview.webp', 'A pipeline on the DataForge canvas with a preview of its rows'], ground: '#dfe5eb', ink: '#17212b', accent: '#a85802', on: '#fff' },
@@ -16,8 +27,6 @@ export const groups = [
     // noVersion: ReData's one release is older than the version its page offers.
     { repo: 'redata', name: 'ReData', line: 'Copies tables, files and API data into DuckDB, reading only what changed.', site: P + 'redata/about/', open: P + 'redata/', noVersion: true,
       icon: 'icon-redata.svg', shot: ['redata-connections.webp', 'The connections page in ReData'], ground: '#ed7b39', ink: '#24170b', accent: '#24170b', on: '#fff3ea' },
-    { repo: 'coggg', name: 'CoGgg', line: 'A small browser with its own engine. Click anything and it explains why it looks that way.', site: P + 'coggg/',
-      icon: 'icon-coggg.svg', shot: ['coggg-inspect.webp', 'CoGgg showing which CSS rule won and how a box got its size'], ground: '#c9dcfb', ink: '#14223c', accent: '#1d4ed8', on: '#fff' },
     { repo: 'IDRA', name: 'IDRA', line: 'Records a desktop session on your computer and turns it into a clean dataset.', site: P + 'IDRA/', button: 'See how to run it',
       icon: 'icon-IDRA.webp', shot: ['IDRA-dashboard.webp', 'The recording overview in IDRA'], ground: '#0b0f17', ink: '#f1f5f9', accent: '#34d399', on: '#03150e' },
   ] },

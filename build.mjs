@@ -25,17 +25,20 @@ const [states, webDates] = await Promise.all([
 const picture = (a) => a.shot ? `<div class="art shot"><img src="img/${a.shot[0]}" alt="${esc(a.shot[1])}" width="1200" height="750" loading="lazy" decoding="async"></div>`
   : a.phones ? `<div class="art phones">${a.phones.map(([f, alt]) => `<img src="img/${f}" alt="${esc(alt)}" width="420" height="877" loading="lazy" decoding="async">`).join('')}</div>`
   : `<div class="art tiles" aria-hidden="true">${a.tiles.map(([n, x, y]) => `<b style="background:linear-gradient(135deg,${x},${y})">${n}</b>`).join('')}</div>`;
-const card = (a) => `<article class="app" id="${a.repo}" data-on="${runsOn(a, states[a.repo])}" style="--g:${a.ground};--k:${a.ink};--a:${a.accent};--o:${a.on}">
+const facts = (a) => a.facts ? `<dl class="facts">${a.facts.map(([t, d]) => `<div><dt>${esc(t)}</dt><dd>${esc(d)}</dd></div>`).join('')}</dl>` : '';
+const links = (a) => a.links ? `<p class="see">${a.links.map(([t, u]) => `<a href="${u}">${esc(t)}</a>`).join('')}</p>` : '';
+const card = (a) => `<article class="app${a.wide ? ' wide' : ''}" id="${a.repo}" data-on="${runsOn(a, states[a.repo])}" style="--g:${a.ground};--k:${a.ink};--a:${a.accent};--o:${a.on}">
 <div class="say"><h3><a href="${a.site}">${esc(a.name)}</a></h3><p>${esc(a.line)}</p></div>
 <div class="get">${getHTML(a, states[a.repo])}</div>
-${picture(a)}</article>`;
+${facts(a)}${links(a)}${picture(a)}</article>`;
 
 const filters = [['all', 'Everything'], ...Object.entries(SYSTEMS).filter(([k]) => k !== 'macintel'), ['browser', 'Browser']];
 const small = Object.fromEntries(apps.map(({ repo, name, site, open, snap, button, runs, noVersion, icon }) => [repo, { repo, name, site, open, snap, button, runs, noVersion, icon }]));
 const json = (v) => JSON.stringify(v).replace(/</g, '\\u003c');
 const code = fs.readFileSync(new URL('latest.mjs', import.meta.url), 'utf8').replace(/^export /gm, '') + fs.readFileSync(new URL('page.js', import.meta.url), 'utf8');
 const url = `https://${OWNER}.github.io/apps/`;
-const about = `${apps.length} free apps for phone, computer and browser, always with the newest version to download.`;
+const count = apps.length - 1; // without Ajar, which is a system rather than an app
+const about = `${count} free apps for phone, computer and browser, and an operating system, always with the newest version to download.`;
 
 const html = `<!doctype html>
 <html lang="en">
@@ -53,7 +56,7 @@ const html = `<!doctype html>
 </head>
 <body>
 <header class="hero"><div class="w">
-<div class="hi"><h1>Apps by Raghav&nbsp;Raman</h1><p>${apps.length} free apps for your phone, computer and browser, with their source code on GitHub.</p><p class="links"><a href="https://${OWNER}.github.io/the_raghav_raman/">Portfolio</a><a href="https://github.com/${OWNER}">GitHub</a></p></div>
+<div class="hi"><h1>Apps by Raghav&nbsp;Raman</h1><p>${count} free apps for your phone, computer and browser, and an operating system for your PC. The source code of each is on GitHub.</p><p class="links"><a href="https://${OWNER}.github.io/the_raghav_raman/">Portfolio</a><a href="https://github.com/${OWNER}">GitHub</a></p></div>
 <section class="new" aria-labelledby="new"><h2 id="new">Newest versions</h2><ol id="recent">${recentHTML(apps, states, now)}</ol><p id="checked" role="status">Checked with GitHub on ${day(now)}</p></section>
 </div></header>
 <main class="w">
